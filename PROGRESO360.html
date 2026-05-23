@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProgresoApp 360°</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f4f8; margin: 0; padding: 20px; display: flex; justify-content: center; }
+        .phone-container { width: 100%; max-width: 380px; background: white; min-height: 620px; border-radius: 30px; box-shadow: 0 8px 24px rgba(0,0,0,0.15); overflow: hidden; display: flex; flex-direction: column; border: 4px solid #333; }
+        .screen { padding: 20px; display: none; flex-direction: column; flex-grow: 1; }
+        .active { display: flex; }
+        .header { background-color: #1e3a8a; color: white; text-align: center; padding: 15px; font-weight: bold; font-size: 18px; }
+        .btn { background-color: #2563eb; color: white; border: none; padding: 12px; margin: 6px 0; border-radius: 10px; font-size: 14px; cursor: pointer; font-weight: 600; transition: 0.2s; text-align: center; }
+        .btn:hover { background-color: #1d4ed8; }
+        .btn-back { background-color: #64748b; margin-top: auto; }
+        .btn-success { background-color: #10b981; }
+        .btn-success:hover { background-color: #059669; }
+        .form-group { margin-bottom: 12px; display: flex; flex-direction: column; }
+        label { font-weight: 600; margin-bottom: 5px; color: #334155; font-size: 14px; }
+        input, textarea, select { padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit; }
+        .card { background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px; border-radius: 10px; margin-bottom: 10px; }
+        .badge { display: inline-block; padding: 3px 8px; border-radius: 5px; font-size: 11px; font-weight: bold; color: white; background: #ef4444; }
+    </style>
+</head>
+<body>
+
+<div class="phone-container">
+    <div class="header">PROGRESO 360°</div>
+
+    <div id="pantalla-menu" class="screen active">
+        <p style="text-align:center; color:#64748b; font-size: 13px; margin: 0 0 15px 0;">Modelo de Gestión Directiva Participativa</p>
+        <h3 style="color:#1e3a8a; margin: 0 0 10px 0; font-size: 16px;">Módulos del Sistema:</h3>
+        
+        <button class="btn" onclick="navegar('pantalla-convivencia')">🚨 Módulo de Convivencia</button>
+        <button class="btn" onclick="navegar('pantalla-infraestructura')">🛠️ Reportes de Infraestructura</button>
+        <button class="btn" style="background-color: #8b5cf6;" onclick="navegar('pantalla-pqrs')">📥 Buzón de PQRS Inteligente</button>
+        
+        <div class="card" style="margin-top: 20px;">
+            <h4 style="margin:0 0 5px 0; color:#1e3a8a; font-size: 13px;">Avisos Recientes</h4>
+            <p style="margin:0; font-size:12px; color:#475569;">📢 Circular Digital: Invitación al Festival Cultural este viernes. (Notificación enviada con éxito a los acudientes).</p>
+        </div>
+    </div>
+
+    <div id="pantalla-convivencia" class="screen">
+        <h3 style="color:#1e3a8a; margin: 0 0 15px 0; font-size: 16px;">🚨 Registro de Convivencia</h3>
+        <form id="formConvivencia">
+            <div class="form-group">
+                <label>Estudiantes Involucrados:</label>
+                <input type="text" id="estud-conv" placeholder="Ej. Estudiantes de 7° grado" required>
+            </div>
+            <div class="form-group">
+                <label>Descripción de la Situación:</label>
+                <textarea id="desc-conv" rows="3" placeholder="Detalles de lo ocurrido..." required></textarea>
+            </div>
+            <div class="form-group">
+                <label>Nivel de la Falta (Manual):</label>
+                <select id="nivel-conv">
+                    <option value="I">Tipo I (Conflictos cotidianos)</option>
+                    <option value="II">Tipo II (Acoso o agresión)</option>
+                    <option value="III">Tipo III (Delitos)</option>
+                </select>
+            </div>
+            <button type="button" class="btn btn-success" onclick="procesarConvivencia()">Guardar Acta y Alertas</button>
+        </form>
+        <button class="btn btn-back" onclick="navegar('pantalla-menu')">Volver al Menú</button>
+    </div>
+
+    <div id="pantalla-infraestructura" class="screen">
+        <h3 style="color:#1e3a8a; margin: 0 0 15px 0; font-size: 16px;">🛠️ Reporte de Daños</h3>
+        
+        <div class="card">
+            <span class="badge">Crítico</span>
+            <strong style="font-size:12px; display:block; margin-top:3px;">Bloque 3 - Goteras en el techo</strong>
+            <p style="margin:0; font-size:11px; color:#475569;">Afecta pupitres de salones principales.</p>
+        </div>
+        <div class="card">
+            <span class="badge" style="background:#f59e0b;">Moderado</span>
+            <strong style="font-size:12px; display:block; margin-top:3px;">Sala de Sistemas - 11 Computadores</strong>
+            <p style="margin:0; font-size:11px; color:#475569;">Fuera de servicio por falta de mantenimiento.</p>
+        </div>
+
+        <form id="formInfra" style="margin-top: 5px;">
+            <div class="form-group">
+                <label>Reportar nuevo daño (Área):</label>
+                <input type="text" id="area-infra" placeholder="Ej. Laboratorio de Ciencias" required>
+            </div>
+            <div class="form-group">
+                <label>Descripción del daño:</label>
+                <textarea id="desc-infra" rows="2" placeholder="Ej. Falta de reactivos e insumos..." required></textarea>
+            </div>
+            <button type="button" class="btn btn-success" onclick="procesarInfra()">Enviar a Rectoría</button>
+        </form>
+        <button class="btn btn-back" onclick="navegar('pantalla-menu')">Volver al Menú</button>
+    </div>
+
+    <div id="pantalla-pqrs" class="screen">
+        <h3 style="color:#8b5cf6; margin: 0 0 5px 0; font-size: 16px;">📥 Radicar Reclamo o Sugerencia</h3>
+        <p style="margin: 0 0 15px 0; font-size: 12px; color: #64748b;">La queja se asignará automáticamente al área encargada según el Plan de Mejoramiento.</p>
+        
+        <form id="formPQRS">
+            <div class="form-group">
+                <label>1. Seleccione el Proceso Institucional:</label>
+                <select id="proceso-pqrs" onchange="actualizarResponsable()">
+                    <option value="direc">Direccionamiento Estratégico (PEI, Inclusión)</option>
+                    <option value="gobier">Gobierno Escolar (Consejos, Participación)</option>
+                    <option value="clima">Clima Escolar (Manual, Conflictos, Acompañamiento)</option>
+                    <option value="entorn">Relaciones con el Entorno (Padres de Familia)</option>
+                </select>
+            </div>
+
+            <div class="card" style="background: #f3e8ff; border: 1px solid #d8b4fe;">
+                <span style="font-size: 11px; font-weight: bold; color: #6b21a8; uppercase">Responsable Directo:</span>
+                <div id="responsable-texto" style="font-size: 13px; font-weight: 600; color: #4c1d95; margin-top: 2px;">Rector y Coordinadores</div>
+            </div>
+
+            <div class="form-group" style="margin-top: 10px;">
+                <label>Escriba su Petición, Queja o Reclamo:</label>
+                <textarea id="texto-pqrs" rows="4" placeholder="Detalle su sugerencia o reclamo para la institución..." required></textarea>
+            </div>
+
+            <button type="button" class="btn btn-success" style="background-color: #8b5cf6;" onclick="procesarPQRS()">Radicar PQRS Digital</button>
+        </form>
+        <button class="btn btn-back" onclick="navegar('pantalla-menu')">Volver al Menú</button>
+    </div>
+</div>
+
+<script>
+    function navegar(idPantalla) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(idPantalla).classList.add('active');
+    }
+
+    // Cambia dinámicamente el responsable mostrado según la tabla de tu Plan de Mejoramiento
+    function actualizarResponsable() {
+        const proceso = document.getElementById('proceso-pqrs').value;
+        const textoResp = document.getElementById('responsable-texto');
+        
+        if (proceso === 'direc') {
+            textoResp.innerText = "Rector, Orientador Escolar y Consejo Académico";
+        } else if (proceso === 'gobier') {
+            textoResp.innerText = "Coordinación Académica y de Convivencia";
+        } else if (proceso === 'clima') {
+            textoResp.innerText = "Comité de Convivencia y Orientación Escolar";
+        } else if (proceso === 'entorn') {
+            textoResp.innerText = "Rectoría y Asociación de Padres de Familia";
+        }
+    }
+
+    function procesarConvivencia() {
+        const estud = document.getElementById('estud-conv').value;
+        const desc = document.getElementById('desc-conv').value;
+        if(estud && desc) {
+            alert(`✅ ¡Acta Digital Registrada!\nSe generó el folio y se notificó a Orientación Escolar.`);
+            document.getElementById('formConvivencia').reset();
+            navegar('pantalla-menu');
+        } else { alert('❌ Por favor, completa los campos.'); }
+    }
+
+    function procesarInfra() {
+        const area = document.getElementById('area-infra').value;
+        const desc = document.getElementById('desc-infra').value;
+        if(area && desc) {
+            alert(`✅ Reporte enviado al Tablero de Control del Rector.\nPrioridad asignada en el plan de mantenimiento.`);
+            document.getElementById('formInfra').reset();
+            navegar('pantalla-menu');
+        } else { alert('❌ Por favor, completa los campos.'); }
+    }
+
+    function procesarPQRS() {
+        const texto = document.getElementById('texto-pqrs').value;
+        const procesoSel = document.getElementById('proceso-pqrs').options[document.getElementById('proceso-pqrs').selectedIndex].text;
+        const resp = document.getElementById('responsable-texto').innerText;
+
+        if(texto) {
+            alert(`✅ PQRS Radicada Exitosamente.\n\nClasificación: ${procesoSel}\nAsignado a: ${resp}\n\nSe ha generado un código de seguimiento para la próxima auditoría del Comité de Calidad.`);
+            document.getElementById('formPQRS').reset();
+            actualizarResponsable();
+            navegar('pantalla-menu');
+        } else { alert('❌ Por favor, escribe tu queja o reclamo.'); }
+    }
+</script>
+
+</body>
+</html>
